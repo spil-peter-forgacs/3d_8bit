@@ -4,6 +4,8 @@ A first-person 3D pixel adventure that runs in the browser. The lamp of a town h
 
 ![Title](docs/title.png)
 
+![The far platform](docs/platform.png)
+
 ## Play
 
 - **Quickest:** open `play.html` in a browser. It is one self-contained file.

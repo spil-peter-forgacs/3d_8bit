@@ -75,7 +75,7 @@ export function buildWorld(scene){
   W.fan=new THREE.Group(); for(let i=0;i<8;i++){ const g=new THREE.Group(); mesh(g,BG(.5,1.7,.06),lam(T.metal),0,1.05,0); g.children[0].rotation.y=.5; g.rotation.z=i*Math.PI/4; W.fan.add(g); } W.fan.position.set(tx-1.2,RIGHT+10.6,tz+1.9); scene.add(W.fan);
   // beacon
   const by=RIGHT+5.3,bz=tz+4.2; b.cyl('panel',tx,bz,.6,by,by+1,{n:8}); for(const [dx,dz] of [[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]]) b.beam('metal',[tx+dx,by+1,bz+dz],[tx+dx*.7,by+2.3,bz+dz*.7],.09); b.box('metal',tx-.5,tx+.5,by+2.3,by+2.45,bz-.5,bz+.5,{solid:false});
-  W.beacon=mesh(scene,new THREE.OctahedronGeometry(.42),basic(0x47402d),tx,by+1.6,bz,false); W.beam=mesh(scene,new THREE.CylinderGeometry(1.6,.35,40,10,1,true),basic(0xffe9a0,{transparent:true,opacity:.32,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false,fog:false}),tx,by+22,bz,false);
+  W.beacon=mesh(scene,new THREE.OctahedronGeometry(.42),basic(0x47402d),tx,by+1.6,bz,false); W.beam=new THREE.Group(); W.beam.position.set(tx,by+1.6,bz); scene.add(W.beam); for(const s of [1,-1]){ const m=mesh(W.beam,new THREE.CylinderGeometry(2.6,.2,46,8,1,true),basic(0xffe9a0,{transparent:true,opacity:.22,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false,fog:false}),s*23,0,0,false); m.rotation.z=-s*Math.PI/2; m.receiveShadow=false; }
   light(tx,by+1.8,bz,0xffe9a0,60,26,()=>S.f.ending==='light'); W.beaconPos=[tx,by+1.3,bz];
   // orange holograms
   W.holo=[[2.4,RIGHT+9.5,-3,3,3,A.sigil],[-3,RIGHT+7.8,-5,3.4,1.7,A.glyphs]].map(([x,y,z,w,h,m])=>mesh(scene,new THREE.PlaneGeometry(w,h),basic(0xffffff,{map:m,transparent:true,opacity:.75,side:THREE.DoubleSide,fog:false,depthWrite:false}),x,y,z,false));
@@ -142,6 +142,7 @@ export function buildWorld(scene){
   b.cyl('bark',-24.6,0,1.3,UNDER,top,{top:2.6,n:9}); W.rootHeart=mesh(scene,new THREE.OctahedronGeometry(.5),basic(0x93a860),-23.1,UNDER+1.6,0,false); W.rootPos=[-23.1,UNDER+1.4,0];
   light(-22,UNDER+3,0,0xe8873a,30,18,()=>!S.f.ending); light(-22,UNDER+3,0,0x93e860,60,24,()=>S.f.ending==='root');
   for(const z of [-10,10]) light(-18,UNDER+4,z,0xb05030,16,12);
+  light(-14,UNDER+4.5,0,0xffb878,40,20,()=>!S.f.ending); light(-28,UNDER+4,-8,0xe8873a,18,12); light(-28,UNDER+4,8,0xe8873a,18,12);
   W.gate=mesh(scene,BG(.4,7.6,4),lam(T.metal),-10,UNDER+3.8,-2); W.gateCol=C.add({x0:-10.2,x1:-9.8,y0:UNDER,y1:top,z0:-4,z1:0}); W.gateEye=mesh(scene,BG(.5,.4,.4),basic(0xb04a48),-10,UNDER+1.9,-2,false); W.gatePos=[-9.7,UNDER+1.5,-2];
   // grate over the shaft
   W.grate=new THREE.Group(); for(let i=0;i<9;i++) mesh(W.grate,BG(.14,.14,6),lam(T.metal),1.3+i*.55,-.15,0); for(let i=0;i<5;i++) mesh(W.grate,BG(5,.14,.14),lam(T.metal),3.5,-.2,-2.6+i*1.3); scene.add(W.grate); W.grateCol=C.add({x0:1,x1:6,y0:-.3,y1:-.08,z0:-3,z1:3});
