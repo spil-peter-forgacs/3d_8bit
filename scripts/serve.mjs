@@ -1,0 +1,4 @@
+// Zero-dependency static server: node scripts/serve.mjs [port]
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, normalize, sep } from 'node:path'; import { fileURLToPath } from 'node:url';
+const root=fileURLToPath(new URL('..',import.meta.url)).replace(/[\\/]$/,''), port=+process.argv[2]||8080, types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.json':'application/json'};
+createServer(async(q,s)=>{ try { let p=decodeURIComponent(new URL(q.url,'http://x').pathname); if(p==='/') p='/index.html'; const f=normalize(join(root,p)); if(!f.startsWith(root+sep)||f.includes(sep+'.')) throw 0; const d=await readFile(f); s.writeHead(200,{'content-type':types[extname(f)]||'application/octet-stream','cache-control':'no-cache'}); s.end(d); } catch { s.writeHead(404); s.end('not found'); } }).listen(port,'127.0.0.1',()=>console.log(`Hollowroot: http://localhost:${port}`));
